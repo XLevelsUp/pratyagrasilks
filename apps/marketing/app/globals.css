@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Kandangi Sarees — Design Token System
+   Brand: Deep Brown (#5F1300) + Gold (#E8AB16)
+   Context: Handpicked Handloom Sarees
+   ============================================================ */
+
+:root {
+  /* Page surface */
+  --background: #FDF6E3;
+  /* Warm off-white */
+  --foreground: #1A0A00;
+  /* Near-black warm — primary text */
+
+  /* Deep Brown — primary brand */
+  --color-primary: #5F1300;
+  --color-primary-hover: #7A2B1A;
+  --color-primary-active: #3D0D00;
+  --color-primary-foreground: #FFFFFF;
+  --color-primary-subtle: #FDF6E3;
+
+  /* Gold — accent / CTA */
+  --color-accent: #E8AB16;
+  --color-accent-hover: #D4961C;
+  --color-accent-foreground: #FFFFFF;
+  --color-accent-subtle: #FDF6E3;
+  --color-accent-body: #B8860B;
+  /* body-size text, meets 4.5:1 on white */
+
+  /* Light gold — secondary surface */
+  --color-secondary: #F0BE44;
+
+  /* Brand accent colors */
+  --color-green: #104210;
+  --color-red-light: #D13120;
+  --color-red-dark: #6B1910;
+  --color-muted: #8C5A3C;
+}
+
+/* Dark mode mirrors light — brand requirement */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #FDF6E3;
+    --foreground: #2C1A0E;
+  }
+}
+
+/* fixed: vertical scroll restored — html always scrollable, no layout shift from scrollbar */
+html {
+  overflow-y: scroll;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-y: auto; /* fixed: vertical scroll restored */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-jost), system-ui, sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE/Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
+/* ── Handloom shimmer utility ── */
+/* Applied to product card image wrappers for a warm iridescence feel */
+@layer utilities {
+  .silk-shimmer {
+    background: linear-gradient(135deg,
+        var(--color-primary-subtle) 0%,
+        #ffffff 40%,
+        var(--color-accent-subtle) 100%);
+  }
+}
+
+/* ── Order success page animations ── */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    transform: scale(0);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Phase 2 animation suite ── */
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(1);   opacity: 0.6; }
+  70%  { transform: scale(1.5); opacity: 0; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes shimmer {
+  from { background-position: -400px 0; }
+  to   { background-position:  400px 0; }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out both;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.28s ease-out both;
+}
+
+/* Stagger children: apply class + inline style animationDelay */
+.stagger-child {
+  animation: slide-up 0.5s ease-out both;
+}
+
+/* Brand-colored skeleton shimmer (brown → lighter brown → brown) */
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #3D0D00 0%, #7A2B1A 40%, #3D0D00 80%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+/* Prevent body scroll when mobile drawer is open */
+.drawer-open {
+  overflow: hidden;
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@kandangi/config",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./tailwind-preset": "./tailwind-preset.js",
+    "./tsconfig-base.json": "./tsconfig-base.json",
+    "./tsconfig-next.json": "./tsconfig-next.json",
+    "./eslint-next.json": "./eslint-next.json"
+  },
+  "peerDependencies": {
+    "tailwindcss": ">=3.4.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.1"
+  }
+}
